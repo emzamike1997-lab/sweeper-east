@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squeaky Clean Warsaw — Premium Cleaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:    #fdf8f2;
+  --cream2:   #f5ede0;
+  --sand:     #e8d9c4;
+  --terra:    #c96b3a;
+  --terra-l:  #f0e0d4;
+  --terra-d:  #a0502a;
+  --sage:     #7a9e7e;
+  --sage-l:   #ddeedd;
+  --sage-d:   #4a7450;
+  --char:     #2a2018;
+  --char2:    #3d3228;
+  --mid:      #7a6a58;
+  --mist:     #f9f5ef;
+  --white:    #ffffff;
+  --gold:     #d4a843;
+  --sky:      #d0e8f0;
+
+  --ff-disp:  'Instrument Serif', serif;
+  --ff-hand:  'Caveat', cursive;
+  --ff-body:  'Nunito', sans-serif;
+
+  --r-xl: 40px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:var(--ff-body);
+  background:var(--cream);
+  color:var(--char);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─── */
+#cur{
+  position:fixed;top:0;left:0;width:12px;height:12px;
+  background:var(--terra);border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;z-index:9999;
+  transition:width .25s,height .25s,background .25s;
+}
+#curO{
+  position:fixed;top:0;left:0;width:40px;height:40px;
+  border:1.5px solid var(--terra);border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;z-index:9998;opacity:.45;
+  transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;
+}
+body:has(a:hover) #cur,
+body:has(button:hover) #cur{background:var(--sage);width:16px;height:16px;}
+body:has(a:hover) #curO,
+body:has(button:hover) #curO{width:60px;height:60px;border-color:var(--sage);opacity:.2;}
+
+/* ─── NOISE TEXTURE ─── */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:8000;
+  opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:700;
+  padding:22px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:padding .4s var(--ease),background .4s,box-shadow .4s;
+}
+nav.s{
+  padding:14px 52px;
+  background:rgba(253,248,242,.94);
+  backdrop-filter:blur(18px);
+  box-shadow:0 2px 32px rgba(201,107,58,.08);
+}
+.nav-logo{text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nl-icon{
+  width:38px;height:38px;background:var(--terra);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.nl-text{
+  font-family:var(--ff-hand);font-size:1.5rem;font-weight:700;
+  color:var(--char);letter-spacing:.3px;
+  transition:color .4s;
+}
+#mainNav:not(.s) .nl-text,
+#mainNav:not(.s) .nav-links a{color:var(--white);}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{
+  font-size:.85rem;font-weight:600;color:var(--mid);
+  text-decoration:none;transition:color .25s;letter-spacing:.3px;
+}
+.nav-links a:hover{color:var(--terra);}
+.nav-cta{
+  background:var(--terra);color:var(--white);
+  font-family:var(--ff-body);font-size:.82rem;font-weight:700;
+  padding:11px 26px;border-radius:50px;
+  text-decoration:none;
+  transition:background .25s,transform .2s,box-shadow .25s;
+  box-shadow:0 4px 18px rgba(201,107,58,.35);
+}
+.nav-cta:hover{background:var(--terra-d);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,107,58,.45);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--char); /* Fallback background */
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:140px 52px 80px;
+}
+
+.hero-video{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+  z-index:1;
+}
+
+/* floating organic shapes */
+.blob{
+  position:absolute;border-radius:60% 40% 55% 45% / 50% 55% 45% 50%;
+  pointer-events:none;animation:morph 14s ease-in-out infinite alternate;
+}
+.blob1{width:700px;height:700px;background:var(--terra-l);top:-200px;right:-180px;opacity:.7;animation-delay:0s;}
+.blob2{width:500px;height:500px;background:var(--sage-l);bottom:-150px;left:-100px;opacity:.6;animation-delay:-5s;}
+.blob3{width:280px;height:280px;background:var(--sky);top:30%;left:38%;opacity:.4;animation-delay:-9s;}
+@keyframes morph{
+  from{border-radius:60% 40% 55% 45% / 50% 55% 45% 50%;}
+  to{border-radius:40% 60% 45% 55% / 55% 45% 55% 45%;}
+}
+
+.hero-content{
+  max-width:700px;position:relative;z-index:2;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--sage-l);border:1px solid rgba(122,158,126,.3);
+  border-radius:50px;padding:8px 18px;
+  font-size:.78rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--sage-d);
+  margin-bottom:28px;
+  opacity:0;animation:up .7s .2s var(--ease) both;
+}
+.hero-label span{width:7px;height:7px;background:var(--sage);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.hero-h1{
+  font-family:var(--ff-disp);
+  font-size:clamp(4.2rem,9vw,9.5rem);
+  line-height:.9;letter-spacing:-3px;
+  color:var(--white);
+  margin-bottom:8px;
+  opacity:0;animation:up .9s .35s var(--ease) both;
+}
+.hero-h1-accent{
+  font-family:var(--ff-hand);
+  font-size:clamp(3.5rem,7.5vw,8rem);
+  color:var(--terra);
+  display:block;letter-spacing:-1px;line-height:1.1;
+  opacity:0;animation:up .9s .5s var(--ease) both;
+}
+.hero-desc{
+  font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,0.8);
+  max-width:480px;margin:32px 0 44px;font-weight:400;
+  opacity:0;animation:up .8s .65s var(--ease) both;
+}
+.hero-actions{
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  opacity:0;animation:up .8s .8s var(--ease) both;
+}
+.btn-terra{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--terra);color:white;
+  font-weight:700;font-size:.9rem;padding:15px 32px;
+  border-radius:50px;text-decoration:none;
+  transition:all .25s;
+  box-shadow:0 8px 28px rgba(201,107,58,.38);
+}
+.btn-terra:hover{background:var(--terra-d);transform:translateY(-3px);box-shadow:0 14px 38px rgba(201,107,58,.45);}
+.btn-terra svg{transition:transform .25s;}
+.btn-terra:hover svg{transform:translateX(5px);}
+.btn-outline-terra{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--terra);font-weight:700;font-size:.88rem;
+  padding:14px 28px;border-radius:50px;
+  border:2px solid rgba(201,107,58,.3);
+  text-decoration:none;transition:all .25s;
+}
+.btn-outline-terra:hover{border-color:var(--terra);background:var(--terra-l);}
+
+/* hero floating cards */
+.hcard{
+  position:absolute;z-index:3;
+  background:white;border-radius:var(--r-lg);
+  padding:16px 20px;
+  box-shadow:0 16px 48px rgba(42,32,24,.12);
+  border:1px solid rgba(232,217,196,.6);
+}
+.hcard1{bottom:120px;right:80px;animation:floatA 4s ease-in-out infinite alternate, slideL .8s .9s var(--ease) both;}
+.hcard2{top:180px;right:200px;animation:floatB 5s ease-in-out infinite alternate, slideL .8s 1s var(--ease) both;}
+@keyframes floatA{from{transform:translateY(0);}to{transform:translateY(-12px);}}
+@keyframes floatB{from{transform:translateY(0);}to{transform:translateY(10px);}}
+@keyframes slideL{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+.hc-row{display:flex;align-items:center;gap:12px;}
+.hc-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.hc-ico.terra{background:var(--terra-l);}
+.hc-ico.sage{background:var(--sage-l);}
+.hc-t{font-weight:700;font-size:.88rem;color:var(--char);}
+.hc-s{font-size:.72rem;color:var(--mid);}
+.hc-stars{color:var(--gold);font-size:.7rem;letter-spacing:1px;}
+
+/* hero big image */
+.hero-img-wrap{
+  position:absolute;right:0;top:0;bottom:0;width:44%;z-index:1;
+  clip-path:ellipse(82% 100% at 100% 50%);
+  overflow:hidden;
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;}
+.hero-img-wrap::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,var(--cream) 0%,transparent 45%);
+}
+
+@keyframes up{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── TRUST STRIP ─── */
+.trust-strip{
+  background:var(--char);
+  padding:40px 52px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.trust-item{
+  text-align:center;padding:0 20px;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.trust-item:last-child{border:none;}
+.trust-big{
+  font-family:var(--ff-disp);
+  font-size:3rem;color:var(--terra);
+  line-height:1;margin-bottom:4px;
+  letter-spacing:-1px;
+}
+.trust-lab{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.rv.on{opacity:1;transform:none;}
+.rvL{opacity:0;transform:translateX(-36px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.rvL.on{opacity:1;transform:none;}
+.rvR{opacity:0;transform:translateX(36px);transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.rvR.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+
+/* eyebrow */
+.ey{
+  font-family:var(--ff-hand);font-size:1.2rem;font-weight:700;
+  color:var(--terra);margin-bottom:8px;display:block;
+}
+
+/* ─── ABOUT ─── */
+.about{
+  padding:120px 52px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  background:var(--mist);
+}
+.about-imgs{position:relative;height:600px;}
+.about-img-main{
+  position:absolute;top:0;left:0;width:72%;
+  aspect-ratio:3/4;object-fit:cover;
+  border-radius:var(--r-xl);
+  box-shadow:0 24px 64px rgba(42,32,24,.14);
+}
+.about-img-sec{
+  position:absolute;bottom:0;right:0;width:52%;
+  aspect-ratio:1/1;object-fit:cover;
+  border-radius:var(--r-xl);
+  box-shadow:0 16px 40px rgba(42,32,24,.14);
+  border:6px solid var(--mist);
+}
+.about-pill{
+  position:absolute;top:24%;left:60%;
+  background:var(--terra);color:white;
+  border-radius:50%;width:104px;height:104px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 12px 36px rgba(201,107,58,.4);
+  z-index:3;
+}
+.ap-n{font-family:var(--ff-disp);font-size:2.2rem;line-height:1;}
+.ap-l{font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;opacity:.8;}
+
+.about-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  line-height:1.05;letter-spacing:-1.5px;
+  color:var(--char);margin-bottom:24px;
+}
+.about-h2 em{font-style:italic;color:var(--terra);}
+.about-p{font-size:.95rem;line-height:1.85;color:var(--mid);margin-bottom:32px;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px;}
+.feat-item{
+  background:white;border-radius:var(--r-lg);padding:18px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+  border:1px solid rgba(232,217,196,.5);
+  transition:box-shadow .25s,transform .25s;
+}
+.feat-item:hover{box-shadow:0 8px 24px rgba(201,107,58,.1);transform:translateY(-3px);}
+.feat-ico{font-size:1.3rem;margin-top:1px;}
+.feat-t{font-weight:700;font-size:.82rem;color:var(--char);margin-bottom:3px;}
+.feat-s{font-size:.76rem;color:var(--mid);line-height:1.4;}
+
+/* ─── SERVICES ─── */
+.services{padding:120px 52px;background:var(--cream);}
+.services-top{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:end;margin-bottom:70px;
+}
+.srv-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.4rem,5vw,5rem);
+  line-height:.92;letter-spacing:-3px;
+  color:var(--char);
+}
+.srv-h2 em{font-style:italic;color:var(--terra);display:block;}
+.srv-side-p{font-size:.92rem;line-height:1.8;color:var(--mid);max-width:340px;}
+
+.srv-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:18px;
+}
+.srv-card{
+  background:white;
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s;
+  border:1px solid rgba(232,217,196,.5);
+  position:relative;
+}
+.srv-card:hover{transform:translateY(-10px);box-shadow:0 28px 64px rgba(42,32,24,.1);}
+.srv-card-img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .5s var(--ease);}
+.srv-card:hover .srv-card-img{transform:scale(1.06);}
+.srv-card-img-wrap{overflow:hidden;position:relative;}
+.srv-card-body{padding:24px 22px 28px;}
+.srv-card-ico{
+  width:44px;height:44px;background:var(--terra-l);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:14px;
+}
+.srv-card-name{
+  font-family:var(--ff-disp);font-size:1.25rem;
+  color:var(--char);margin-bottom:8px;
+  transition:color .25s;
+}
+.srv-card:hover .srv-card-name{color:var(--terra);}
+.srv-card-desc{font-size:.8rem;line-height:1.65;color:var(--mid);}
+.srv-card-hot{
+  position:absolute;top:14px;right:14px;
+  background:var(--terra);color:white;
+  font-size:.65rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:4px 12px;border-radius:50px;
+}
+
+/* ─── PROCESS ─── */
+.process{
+  padding:120px 52px;
+  background:var(--terra);
+  position:relative;overflow:hidden;
+}
+.proc-blob1{
+  position:absolute;width:500px;height:500px;
+  background:rgba(255,255,255,.06);
+  border-radius:50%;top:-200px;right:-150px;
+  pointer-events:none;
+}
+.proc-blob2{
+  position:absolute;width:300px;height:300px;
+  background:rgba(255,255,255,.04);
+  border-radius:50%;bottom:-100px;left:100px;
+  pointer-events:none;
+}
+.proc-head{text-align:center;margin-bottom:72px;position:relative;z-index:1;}
+.proc-ey{font-family:var(--ff-hand);font-size:1.3rem;font-weight:700;color:rgba(255,255,255,.6);display:block;margin-bottom:8px;}
+.proc-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.4rem,5vw,5rem);
+  line-height:.9;letter-spacing:-3px;color:white;
+}
+.proc-h2 em{font-style:italic;opacity:.75;}
+
+.proc-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;z-index:1;
+}
+.proc-row::before{
+  content:'';
+  position:absolute;top:44px;left:calc(12.5% + 22px);right:calc(12.5% + 22px);
+  height:2px;background:rgba(255,255,255,.2);
+}
+.proc-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 24px;
+}
+.proc-num{
+  width:88px;height:88px;
+  background:rgba(255,255,255,.12);
+  border:2px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-disp);font-size:2rem;color:white;
+  margin-bottom:26px;
+  transition:background .3s;
+  backdrop-filter:blur(6px);
+}
+.proc-step:hover .proc-num{background:rgba(255,255,255,.25);}
+.proc-title{font-family:var(--ff-disp);font-size:1.2rem;color:white;margin-bottom:10px;}
+.proc-desc{font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.65);}
+
+/* ─── PRICING ─── */
+.pricing{padding:120px 52px;background:var(--mist);}
+.pricing-head{text-align:center;margin-bottom:64px;}
+.pricing-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.2rem,4.5vw,4.5rem);
+  letter-spacing:-2px;color:var(--char);
+  line-height:1;
+}
+.pricing-h2 em{font-style:italic;color:var(--terra);}
+.pricing-sub{font-size:.92rem;color:var(--mid);margin-top:14px;}
+
+.pricing-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;max-width:1080px;margin:0 auto;
+}
+.pc{
+  background:white;border-radius:var(--r-xl);
+  padding:40px 32px;
+  border:2px solid rgba(232,217,196,.5);
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.pc:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(42,32,24,.1);}
+.pc.feat{
+  background:var(--char);
+  border-color:transparent;
+  transform:scale(1.04);
+  box-shadow:0 24px 60px rgba(42,32,24,.22);
+}
+.pc.feat:hover{transform:scale(1.04) translateY(-8px);}
+.pc-ribbon{
+  position:absolute;top:20px;right:-2px;
+  background:var(--gold);color:var(--char);
+  font-size:.66rem;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:5px 16px 5px 12px;
+  border-radius:4px 0 0 4px;
+}
+.pc-tier{font-family:var(--ff-hand);font-size:1.1rem;font-weight:700;color:var(--terra);margin-bottom:10px;}
+.pc.feat .pc-tier{color:rgba(201,107,58,.7);}
+.pc-name{font-family:var(--ff-disp);font-size:1.8rem;color:var(--char);margin-bottom:18px;letter-spacing:-.5px;}
+.pc.feat .pc-name{color:white;}
+.pc-price{display:flex;align-items:baseline;gap:3px;margin-bottom:4px;}
+.pc-cur{font-size:1rem;font-weight:600;color:var(--mid);}
+.pc.feat .pc-cur{color:rgba(255,255,255,.4);}
+.pc-amt{font-family:var(--ff-disp);font-size:3.4rem;line-height:1;letter-spacing:-2px;color:var(--char);}
+.pc.feat .pc-amt{color:white;}
+.pc-per{font-size:.8rem;color:var(--mid);}
+.pc.feat .pc-per{color:rgba(255,255,255,.4);}
+.pc-note{font-size:.78rem;color:var(--mid);margin-bottom:24px;}
+.pc.feat .pc-note{color:rgba(255,255,255,.4);}
+.pc-hr{height:1px;background:rgba(232,217,196,.5);margin-bottom:24px;}
+.pc.feat .pc-hr{background:rgba(255,255,255,.1);}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.pc-feats li{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--char2);}
+.pc.feat .pc-feats li{color:rgba(255,255,255,.65);}
+.pck{
+  width:20px;height:20px;min-width:20px;background:var(--terra-l);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;font-weight:800;color:var(--terra);
+}
+.pck::before{content:'✓';}
+.pc.feat .pck{background:rgba(201,107,58,.25);color:var(--terra-l);}
+.pc-btn{
+  display:block;text-align:center;
+  padding:13px 24px;border-radius:50px;
+  font-weight:700;font-size:.88rem;
+  text-decoration:none;transition:all .25s;
+  background:var(--terra);color:white;
+  box-shadow:0 4px 16px rgba(201,107,58,.25);
+}
+.pc-btn:hover{background:var(--terra-d);transform:translateY(-2px);}
+.pc.feat .pc-btn{background:white;color:var(--terra-d);box-shadow:0 4px 20px rgba(0,0,0,.15);}
+.pc.feat .pc-btn:hover{background:var(--cream);}
+
+/* ─── FULL-BLEED IMG ─── */
+.fullbleed{
+  position:relative;height:560px;overflow:hidden;
+}
+.fullbleed img{width:100%;height:100%;object-fit:cover;display:block;}
+.fullbleed-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(42,32,24,.72),rgba(201,107,58,.3));
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:40px;
+}
+.fb-h{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.5rem,6vw,5.5rem);
+  line-height:.95;letter-spacing:-2.5px;color:white;margin-bottom:20px;
+}
+.fb-h em{font-style:italic;color:rgba(255,220,180,.8);}
+.fb-play{
+  width:78px;height:78px;background:white;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+.fb-play:hover{transform:scale(1.12);box-shadow:0 14px 44px rgba(0,0,0,.35);}
+.fb-sub{font-size:.95rem;color:rgba(255,255,255,.65);}
+
+/* ─── GALLERY ─── */
+.gallery{padding:120px 52px;background:var(--cream);}
+.gallery-head{margin-bottom:52px;}
+.gallery-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.2rem,4vw,4rem);
+  letter-spacing:-1.5px;color:var(--char);
+  line-height:1.05;
+}
+.gallery-h2 em{font-style:italic;color:var(--terra);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:260px 260px;
+  gap:14px;
+}
+.gc{border-radius:var(--r-lg);overflow:hidden;position:relative;}
+.gc:nth-child(1){grid-column:1/6;grid-row:1/2;}
+.gc:nth-child(2){grid-column:6/9;grid-row:1/2;}
+.gc:nth-child(3){grid-column:9/13;grid-row:1/2;}
+.gc:nth-child(4){grid-column:1/4;grid-row:2/3;}
+.gc:nth-child(5){grid-column:4/9;grid-row:2/3;}
+.gc:nth-child(6){grid-column:9/13;grid-row:2/3;}
+.gc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease);}
+.gc:hover img{transform:scale(1.08);}
+.gc-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(42,32,24,.55),transparent 55%);
+  opacity:0;transition:opacity .35s;
+  display:flex;align-items:flex-end;padding:16px;
+}
+.gc:hover .gc-ov{opacity:1;}
+.gc-lb{font-size:.75rem;font-weight:700;color:white;letter-spacing:1px;text-transform:uppercase;}
+
+/* ─── TESTIMONIALS ─── */
+.testi{padding:120px 52px;background:var(--mist);}
+.testi-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:30px;}
+.testi-h2{font-family:var(--ff-disp);font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-1.5px;color:var(--char);}
+.testi-h2 em{font-style:italic;color:var(--terra);}
+.testi-sub{font-size:.88rem;color:var(--mid);max-width:260px;line-height:1.7;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.tc{
+  background:white;border-radius:var(--r-xl);
+  padding:36px 28px;
+  border:1.5px solid rgba(232,217,196,.5);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.tc:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(42,32,24,.08);}
+.tc-q{font-family:var(--ff-disp);font-size:5rem;line-height:.7;color:rgba(201,107,58,.14);margin-bottom:16px;}
+.tc-body{font-family:var(--ff-disp);font-style:italic;font-size:1.05rem;line-height:1.7;color:var(--char2);margin-bottom:26px;}
+.tc-auth{display:flex;align-items:center;gap:12px;}
+.tc-av{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--terra);display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-disp);font-size:1.1rem;color:white;flex-shrink:0;
+}
+.tc-name{font-weight:700;font-size:.85rem;color:var(--char);}
+.tc-role{font-size:.72rem;color:var(--mid);}
+.tc-stars{color:var(--gold);font-size:.7rem;margin-top:2px;}
+
+/* ─── FAQ ─── */
+.faq{
+  padding:120px 52px;
+  background:var(--cream2);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.faq-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.2rem,4vw,3.8rem);
+  letter-spacing:-1.5px;color:var(--char);
+  line-height:1.05;margin-bottom:18px;
+}
+.faq-h2 em{font-style:italic;color:var(--terra);}
+.faq-p{font-size:.9rem;color:var(--mid);line-height:1.75;margin-bottom:40px;}
+
+.faq-card{
+  background:white;border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 8px 32px rgba(42,32,24,.08);
+}
+.faq-card img{width:100%;height:220px;object-fit:cover;display:block;}
+.faq-card-body{padding:22px 24px;}
+.faq-card-t{font-weight:700;font-size:.95rem;color:var(--char);margin-bottom:4px;}
+.faq-card-s{font-size:.8rem;color:var(--mid);}
+
+.faq-list{display:flex;flex-direction:column;}
+.fq{border-bottom:1px solid rgba(232,217,196,.7);}
+.fq-btn{
+  width:100%;background:none;border:none;cursor:pointer;
+  padding:20px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  font-family:var(--ff-body);font-size:.92rem;font-weight:600;
+  color:var(--char);text-align:left;
+  transition:color .25s;
+}
+.fq-btn:hover{color:var(--terra);}
+.fq-ic{
+  width:28px;height:28px;min-width:28px;
+  background:var(--terra-l);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--terra);
+  transition:transform .3s,background .3s;
+}
+.fq.open .fq-ic{transform:rotate(45deg);background:var(--terra);color:white;}
+.fq-ans{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s var(--ease),padding .4s;
+  font-size:.85rem;color:var(--mid);line-height:1.75;
+}
+.fq.open .fq-ans{max-height:240px;padding-bottom:18px;}
+
+/* ─── CTA ─── */
+.cta{
+  padding:100px 52px;
+  background:var(--char);
+  display:grid;grid-template-columns:1.2fr 1fr;
+  gap:60px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg1{
+  position:absolute;width:600px;height:600px;
+  background:rgba(201,107,58,.08);
+  border-radius:50%;
+  top:-200px;right:-100px;pointer-events:none;
+}
+.cta-bg2{
+  position:absolute;width:350px;height:350px;
+  background:rgba(122,158,126,.06);
+  border-radius:50%;
+  bottom:-120px;left:-80px;pointer-events:none;
+}
+.cta-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.2rem,4.5vw,4.5rem);
+  line-height:1;letter-spacing:-2px;
+  color:white;position:relative;z-index:1;
+}
+.cta-h2 em{font-style:italic;color:rgba(201,107,58,.8);}
+.cta-sub{font-size:.92rem;color:rgba(255,255,255,.4);margin-top:16px;line-height:1.7;position:relative;z-index:1;}
+.cta-right{position:relative;z-index:1;}
+.cta-right p{font-size:.88rem;color:rgba(255,255,255,.4);margin-bottom:20px;}
+.cta-btns{display:flex;flex-direction:column;gap:12px;}
+.btn-cta-terra{
+  display:flex;align-items:center;gap:12px;
+  background:var(--terra);color:white;
+  font-weight:700;font-size:.88rem;
+  padding:14px 24px;border-radius:16px;
+  text-decoration:none;transition:all .25s;
+  box-shadow:0 6px 20px rgba(201,107,58,.35);
+}
+.btn-cta-terra:hover{background:var(--terra-d);transform:translateY(-2px);}
+.btn-cta-ghost{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);
+  font-weight:600;font-size:.88rem;
+  padding:14px 24px;border-radius:16px;
+  text-decoration:none;transition:all .25s;
+  border:1px solid rgba(255,255,255,.1);
+}
+.btn-cta-ghost:hover{background:rgba(255,255,255,.1);color:white;}
+.cta-icon{width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+
+/* ─── CONTACT ─── */
+.contact{
+  padding:120px 52px;
+  background:var(--cream);
+  display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start;
+}
+.contact-h2{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.2rem,4.5vw,4.5rem);
+  letter-spacing:-2px;color:var(--char);
+  line-height:1;margin-bottom:14px;
+}
+.contact-h2 em{font-style:italic;color:var(--terra);}
+.contact-p{font-size:.92rem;color:var(--mid);line-height:1.8;margin-bottom:44px;}
+
+.info-stack{display:flex;flex-direction:column;gap:0;}
+.info-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 0;border-bottom:1px solid rgba(232,217,196,.7);
+}
+.info-row:first-child{border-top:1px solid rgba(232,217,196,.7);}
+.ir-lb{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:#bbb;}
+.ir-vl{font-family:var(--ff-disp);font-size:1rem;font-weight:400;color:var(--char);text-align:right;}
+.ir-vl a{color:inherit;text-decoration:none;transition:color .25s;}
+.ir-vl a:hover{color:var(--terra);}
+
+.hours-list{
+  margin-top:36px;background:white;
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid rgba(232,217,196,.5);
+}
+.hr-row{
+  display:flex;justify-content:space-between;
+  padding:13px 20px;border-bottom:1px solid rgba(232,217,196,.35);
+  font-size:.86rem;
+}
+.hr-row:last-child{border:none;}
+.hr-day{font-weight:700;color:var(--terra);}
+.hr-time{color:var(--mid);}
+
+.contact-form{
+  background:white;border-radius:var(--r-xl);
+  padding:36px 32px;
+  box-shadow:0 8px 40px rgba(42,32,24,.07);
+  border:1.5px solid rgba(232,217,196,.5);
+}
+.cf-title{font-family:var(--ff-hand);font-size:1.4rem;font-weight:700;color:var(--terra);margin-bottom:20px;}
+.cf-input{
+  width:100%;padding:13px 18px;
+  border:1.5px solid rgba(232,217,196,.7);
+  border-radius:var(--r-md);
+  font-family:var(--ff-body);font-size:.88rem;
+  color:var(--char);background:var(--mist);
+  outline:none;margin-bottom:12px;
+  transition:border-color .25s,background .25s;
+}
+.cf-input:focus{border-color:var(--terra);background:white;}
+.cf-input::placeholder{color:#bbb;}
+.cf-btn{
+  width:100%;padding:14px;
+  background:var(--terra);color:white;border:none;
+  border-radius:50px;font-family:var(--ff-body);
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 6px 20px rgba(201,107,58,.3);
+}
+.cf-btn:hover{background:var(--terra-d);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,107,58,.4);}
+.cf-note{font-size:.75rem;color:var(--mid);text-align:center;margin-top:12px;}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--char2);
+  padding:70px 52px 36px;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+.ft-top{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;
+  gap:56px;margin-bottom:56px;
+}
+.ft-brand{font-family:var(--ff-hand);font-size:1.8rem;font-weight:700;color:white;margin-bottom:10px;}
+.ft-tag{font-size:.82rem;color:rgba(255,255,255,.25);line-height:1.65;max-width:240px;}
+.ft-ht{font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(201,107,58,.7);margin-bottom:16px;}
+.ft-li{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-li a{font-size:.82rem;color:rgba(255,255,255,.3);text-decoration:none;transition:color .25s;}
+.ft-li a:hover{color:white;}
+.ft-bot{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;letter-spacing:1px;color:rgba(255,255,255,.18);
+  text-transform:uppercase;gap:20px;
+}
+
+/* ─── FLOAT BTN ─── */
+.float-ring{
+  position:fixed;bottom:32px;right:32px;z-index:600;
+  width:62px;height:62px;
+  background:var(--terra);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:white;font-size:1.5rem;
+  box-shadow:0 6px 24px rgba(201,107,58,.55);
+  animation:bob 3.5s ease-in-out infinite;
+}
+.float-ring:hover{box-shadow:0 12px 38px rgba(201,107,58,.7);}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  nav{padding:16px 22px;}
+  nav.s{padding:12px 22px;}
+  .nav-links{display:none;}
+  .hero{padding:120px 22px 80px;}
+  .hero-img-wrap,.hcard1,.hcard2{display:none;}
+  .trust-strip{grid-template-columns:1fr 1fr;padding:36px 22px;gap:16px;}
+  .trust-item{border:none;padding:12px 0;}
+  .about{grid-template-columns:1fr;padding:80px 22px;gap:48px;}
+  .about-imgs{height:340px;}
+  .about-img-sec,.about-pill{display:none;}
+  .about-img-main{width:100%;position:relative;}
+  .feat-grid{grid-template-columns:1fr;}
+  .services{padding:80px 22px;}
+  .services-top{grid-template-columns:1fr;gap:24px;}
+  .srv-grid{grid-template-columns:1fr;}
+  .process{padding:80px 22px;}
+  .proc-row{grid-template-columns:1fr 1fr;gap:40px;}
+  .proc-row::before{display:none;}
+  .pricing{padding:80px 22px;}
+  .pricing-cards{grid-template-columns:1fr;}
+  .pc.feat{transform:none;}
+  .gallery{padding:80px 22px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,180px);}
+  .gc:nth-child(1){grid-column:1/3;grid-row:1/2;}
+  .gc:nth-child(2){grid-column:1/2;grid-row:2/3;}
+  .gc:nth-child(3){grid-column:2/3;grid-row:2/3;}
+  .gc:nth-child(4){grid-column:1/2;grid-row:3/4;}
+  .gc:nth-child(5){grid-column:2/3;grid-row:3/4;}
+  .gc:nth-child(6){display:none;}
+  .testi{padding:80px 22px;}
+  .testi-top{flex-direction:column;align-items:flex-start;}
+  .testi-grid{grid-template-columns:1fr;}
+  .faq{grid-template-columns:1fr;padding:80px 22px;gap:48px;}
+  .faq-card{display:none;}
+  .cta{grid-template-columns:1fr;padding:70px 22px;}
+  .contact{grid-template-columns:1fr;padding:80px 22px;gap:48px;}
+  footer{padding:60px 22px 30px;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+</style>
+<script>
+(function(){
+  var PROJECT_ID = window.location.hostname || 'unknown';
+  var REPORT_URL = 'https://sultry-doormat-rope.ngrok-free.dev/api/report-bug';
+  window.addEventListener('error', function(event) {
+    try {
+      fetch(REPORT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+        body: JSON.stringify({
+          project_id: PROJECT_ID,
+          url: window.location.href,
+          error_type: 'javascript',
+          error_message: event.message,
+          stack_trace: event.error ? event.error.stack : null,
+          user_agent: navigator.userAgent,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(function(e) { console.log('JAVAS reporter:', e); });
+    } catch(e) {}
+  });
+  console.log('JAVAS Bug Reporter active for', PROJECT_ID);
+})();
+</script>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="curO"></div>
+
+<!-- FLOATING CALL -->
+<a href="tel:+48504654682" class="float-ring" title="Call us now">📞</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="nl-icon">🧹</div>
+    <span class="nl-text">Squeaky Clean</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <video class="hero-video" autoplay loop muted playsinline>
+    <source src="assets/cleaning.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">
+      <span></span>
+      Warsaw's #1 Cleaning Service
+    </div>
+    <h1 class="hero-h1">A cleaner home,<span class="hero-h1-accent">a lighter you.</span></h1>
+    <p class="hero-desc">
+      We take cleaning off your plate so you can actually enjoy your space. Eco-friendly, background-checked teams across all of Warsaw — from one-time deep cleans to regular visits.
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-terra">
+        See Pricing
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-outline-terra">Explore Services</a>
+    </div>
+  </div>
+
+  <!-- floating cards -->
+  <div class="hcard hcard1">
+    <div class="hc-row">
+      <div class="hc-ico terra">✅</div>
+      <div>
+        <div class="hc-t">Eco Certified</div>
+        <div class="hc-s">Kid & pet safe products</div>
+      </div>
+    </div>
+  </div>
+  <div class="hcard hcard2">
+    <div class="hc-row">
+      <div class="hc-ico sage">⭐</div>
+      <div>
+        <div class="hc-stars">★★★★★</div>
+        <div class="hc-t">4.9 / 5 Rating</div>
+        <div class="hc-s">1,400+ happy clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip rv">
+  <div class="trust-item">
+    <div class="trust-big" data-count="1400" data-suffix="+">1400+</div>
+    <div class="trust-lab">Happy Clients</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-big">7yr</div>
+    <div class="trust-lab">In Business</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-big">4.9★</div>
+    <div class="trust-lab">Average Rating</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-big" data-count="100" data-suffix="%">100%</div>
+    <div class="trust-lab">Satisfaction Guaranteed</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-imgs rvL">
+    <img class="about-img-main"
+      src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=85&auto=format&fit=crop"
+      alt="Professional cleaners" />
+    <img class="about-img-sec"
+      src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600&q=80&auto=format&fit=crop"
+      alt="Deep cleaning" />
+    <div class="about-pill">
+      <div class="ap-n">7+</div>
+      <div class="ap-l">Years of Trust</div>
+    </div>
+  </div>
+  <div>
+    <span class="ey rv">About Us</span>
+    <h2 class="about-h2 rv d1">We clean like it's <em>our own home.</em></h2>
+    <p class="about-p rv d2">Founded in 2018 in Warsaw, Squeaky Clean was built on a simple idea: cleaning should feel like care, not a chore. Every team member is trained, insured, and genuinely proud of their work.</p>
+    <div class="feat-grid rv d2">
+      <div class="feat-item">
+        <span class="feat-ico">🛡️</span>
+        <div>
+          <div class="feat-t">Fully Insured</div>
+          <div class="feat-s">All staff background-checked & covered</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-ico">🌿</span>
+        <div>
+          <div class="feat-t">Eco Products</div>
+          <div class="feat-s">Biodegradable, safe for kids & pets</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-ico">🔁</span>
+        <div>
+          <div class="feat-t">Free Re-clean</div>
+          <div class="feat-s">Not happy? We return within 24 hours</div>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-ico">📅</span>
+        <div>
+          <div class="feat-t">Flexible Booking</div>
+          <div class="feat-s">Weekends, evenings & holidays available</div>
+        </div>
+      </div>
+    </div>
+    <a href="#contact" class="btn-terra rv d3" style="display:inline-flex;align-items:center;gap:10px;">
+      Book a Clean
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-top">
+    <div>
+      <span class="ey rv">What We Offer</span>
+      <h2 class="srv-h2 rv d1">Every space,<br><em>spotless.</em></h2>
+    </div>
+    <p class="srv-side-p rv d2">From regular home maintenance to complete deep cleans and post-construction overhauls — we do it all with the same care and attention.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card rv">
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&auto=format&fit=crop" alt="Home Cleaning" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">🏠</div>
+        <h3 class="srv-card-name">Home Cleaning</h3>
+        <p class="srv-card-desc">Regular or one-time. Every room, every corner — tailored to your routine and lifestyle.</p>
+      </div>
+    </div>
+    <div class="srv-card rv d1">
+      <div class="srv-card-hot">Most Popular</div>
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop" alt="Office Cleaning" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">🏢</div>
+        <h3 class="srv-card-name">Office Cleaning</h3>
+        <p class="srv-card-desc">A productive workspace is a clean workspace. We work around your schedule — evenings or early mornings.</p>
+      </div>
+    </div>
+    <div class="srv-card rv d2">
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=700&q=80&auto=format&fit=crop" alt="Deep Cleaning" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">✨</div>
+        <h3 class="srv-card-name">Deep Cleaning</h3>
+        <p class="srv-card-desc">A top-to-bottom reset. Perfect for move-ins, move-outs, spring cleans, or after a renovation.</p>
+      </div>
+    </div>
+    <div class="srv-card rv">
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80&auto=format&fit=crop" alt="Post-Construction" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">🏗️</div>
+        <h3 class="srv-card-name">Post-Construction</h3>
+        <p class="srv-card-desc">Dust, debris, and construction residue cleared — your newly renovated space, truly ready to live in.</p>
+      </div>
+    </div>
+    <div class="srv-card rv d1">
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80&auto=format&fit=crop" alt="Carpet & Upholstery" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">🛋️</div>
+        <h3 class="srv-card-name">Carpet & Upholstery</h3>
+        <p class="srv-card-desc">Hot-water extraction restores your carpets, sofas, and upholstery to like-new condition.</p>
+      </div>
+    </div>
+    <div class="srv-card rv d2">
+      <div class="srv-card-img-wrap">
+        <img class="srv-card-img" src="https://images.unsplash.com/photo-1599491143073-af5a1a6e4ce7?w=700&q=80&auto=format&fit=crop" alt="End of Tenancy" />
+      </div>
+      <div class="srv-card-body">
+        <div class="srv-card-ico">🔑</div>
+        <h3 class="srv-card-name">End of Tenancy</h3>
+        <p class="srv-card-desc">Move-out cleaning built to landlord standard — helping you get every złoty of your deposit back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="proc-blob1"></div>
+  <div class="proc-blob2"></div>
+  <div class="proc-head">
+    <span class="proc-ey rv">How It Works</span>
+    <h2 class="proc-h2 rv d1">Four steps to a<br><em>perfect clean.</em></h2>
+  </div>
+  <div class="proc-row">
+    <div class="proc-step rv">
+      <div class="proc-num">01</div>
+      <h3 class="proc-title">Book in Minutes</h3>
+      <p class="proc-desc">Call, email, or fill our form. We confirm within 2 hours. No commitment until you say yes.</p>
+    </div>
+    <div class="proc-step rv d1">
+      <div class="proc-num">02</div>
+      <h3 class="proc-title">We Confirm</h3>
+      <p class="proc-desc">We call to go over all the details, answer questions, and make sure everything is ready for your clean.</p>
+    </div>
+    <div class="proc-step rv d2">
+      <div class="proc-num">03</div>
+      <h3 class="proc-title">We Arrive & Clean</h3>
+      <p class="proc-desc">Vetted professionals arrive on time with all equipment and eco products. We get to work and make it shine.</p>
+    </div>
+    <div class="proc-step rv d3">
+      <div class="proc-num">04</div>
+      <h3 class="proc-title">You Enjoy It</h3>
+      <p class="proc-desc">Relax in your spotless space. Not 100% happy? We return within 24 hours and re-clean, no charge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-head">
+    <span class="ey rv">Pricing</span>
+    <h2 class="pricing-h2 rv d1">Simple, honest <em>pricing.</em></h2>
+    <p class="pricing-sub rv d2">Every plan includes eco products, insured professionals & our satisfaction guarantee. No hidden fees.</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="pc rv">
+      <div class="pc-tier">Starter</div>
+      <div class="pc-name">Sparkle</div>
+      <div class="pc-price">
+        <span class="pc-cur">PLN</span>
+        <span class="pc-amt">149</span>
+        <span class="pc-per">/ visit</span>
+      </div>
+      <p class="pc-note">Great for smaller apartments (up to 50m²)</p>
+      <div class="pc-hr"></div>
+      <ul class="pc-feats">
+        <li><div class="pck"></div>Kitchen & bathrooms</li>
+        <li><div class="pck"></div>Vacuuming & mopping</li>
+        <li><div class="pck"></div>Dusting all surfaces</li>
+        <li><div class="pck"></div>Rubbish removal</li>
+        <li><div class="pck"></div>~2 hour service</li>
+      </ul>
+      <a href="#contact" class="pc-btn">Book Sparkle</a>
+    </div>
+
+    <div class="pc feat rv d1">
+      <div class="pc-ribbon">Best Value</div>
+      <div class="pc-tier">Most Popular</div>
+      <div class="pc-name">Shine Pro</div>
+      <div class="pc-price">
+        <span class="pc-cur">PLN</span>
+        <span class="pc-amt">299</span>
+        <span class="pc-per">/ visit</span>
+      </div>
+      <p class="pc-note">Full-home clean — up to 100m²</p>
+      <div class="pc-hr"></div>
+      <ul class="pc-feats">
+        <li><div class="pck"></div>All rooms top-to-bottom</li>
+        <li><div class="pck"></div>Inside oven & fridge</li>
+        <li><div class="pck"></div>Internal window cleaning</li>
+        <li><div class="pck"></div>Balcony / terrace included</li>
+        <li><div class="pck"></div>Priority scheduling</li>
+        <li><div class="pck"></div>~4 hour service</li>
+      </ul>
+      <a href="#contact" class="pc-btn">Book Shine Pro</a>
+    </div>
+
+    <div class="pc rv d2">
+      <div class="pc-tier">Premium</div>
+      <div class="pc-name">Immaculate</div>
+      <div class="pc-price">
+        <span class="pc-cur">PLN</span>
+        <span class="pc-amt">549</span>
+        <span class="pc-per">/ visit</span>
+      </div>
+      <p class="pc-note">Deep-clean up to 200m² — large homes & offices</p>
+      <div class="pc-hr"></div>
+      <ul class="pc-feats">
+        <li><div class="pck"></div>Full deep-clean protocol</li>
+        <li><div class="pck"></div>Carpet steam treatment</li>
+        <li><div class="pck"></div>All windows (int. & ext.)</li>
+        <li><div class="pck"></div>Sanitisation & disinfection</li>
+        <li><div class="pck"></div>Dedicated team of 3</li>
+        <li><div class="pck"></div>Same-day availability</li>
+      </ul>
+      <a href="#contact" class="pc-btn">Book Immaculate</a>
+    </div>
+  </div>
+  <p class="rv" style="text-align:center;margin-top:28px;font-size:.82rem;color:var(--mid);">
+    Commercial or custom space? <a href="mailto:rachkan97@gmail.com" style="color:var(--terra);font-weight:700;">Email us for a quote →</a>
+  </p>
+</section>
+
+<!-- FULL BLEED -->
+<div class="fullbleed">
+  <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=1600&q=90&auto=format&fit=crop" alt="Team at work" />
+  <div class="fullbleed-ov">
+    <div class="fb-play" onclick="alert('Team video coming soon! 🧹✨')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--terra)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </div>
+    <h2 class="fb-h">Watch us<br><em>transform spaces</em></h2>
+    <p class="fb-sub">See how we bring homes and offices back to life across Warsaw, every single day</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head">
+    <span class="ey rv">Our Work</span>
+    <h2 class="gallery-h2 rv d1">Results that <em>speak for themselves.</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gc rv">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=85&auto=format&fit=crop" alt="Modern apartment" />
+      <div class="gc-ov"><span class="gc-lb">Modern Apartment, Śródmieście</span></div>
+    </div>
+    <div class="gc rv d1">
+      <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=600&q=85&auto=format&fit=crop" alt="Kitchen" />
+      <div class="gc-ov"><span class="gc-lb">Kitchen Deep Clean</span></div>
+    </div>
+    <div class="gc rv d2">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85&auto=format&fit=crop" alt="Cleaning pro" />
+      <div class="gc-ov"><span class="gc-lb">Professional Detail Work</span></div>
+    </div>
+    <div class="gc rv d1">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=85&auto=format&fit=crop" alt="Office" />
+      <div class="gc-ov"><span class="gc-lb">Corporate Office, Mokotów</span></div>
+    </div>
+    <div class="gc rv d2">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=85&auto=format&fit=crop" alt="Living room" />
+      <div class="gc-ov"><span class="gc-lb">Full Home Clean, Wilanów</span></div>
+    </div>
+    <div class="gc rv d3">
+      <img src="https://images.unsplash.com/photo-1521783593447-5702b9bfd267?w=600&q=85&auto=format&fit=crop" alt="Bedroom" />
+      <div class="gc-ov"><span class="gc-lb">Premium Bedroom, Żoliborz</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="testi-top">
+    <div>
+      <span class="ey rv">What Clients Say</span>
+      <h2 class="testi-h2 rv d1">Loved across <em>Warsaw.</em></h2>
+    </div>
+    <p class="testi-sub rv d2">Real words from the real people whose spaces we take care of.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="tc rv">
+      <div class="tc-q">"</div>
+      <p class="tc-body">My apartment has never looked this clean — even when it was brand new. The team was professional, efficient, and left everything sparkling. Worth every złoty.</p>
+      <div class="tc-auth">
+        <div class="tc-av">A</div>
+        <div>
+          <div class="tc-name">Anna Kowalska</div>
+          <div class="tc-role">Resident, Wilanów</div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="tc rv d1">
+      <div class="tc-q">"</div>
+      <p class="tc-body">We use Squeaky Clean for our entire office. Reliable, discreet, thorough. Our employees notice the difference and it genuinely improves morale. Highly recommended.</p>
+      <div class="tc-auth">
+        <div class="tc-av">M</div>
+        <div>
+          <div class="tc-name">Marek Wiśniewski</div>
+          <div class="tc-role">CEO, TechFlow Warsaw</div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="tc rv d2">
+      <div class="tc-q">"</div>
+      <p class="tc-body">Booked the end-of-tenancy clean and got my full deposit back straight away! The landlord was amazed. I've already recommended Squeaky Clean to three friends.</p>
+      <div class="tc-auth">
+        <div class="tc-av">K</div>
+        <div>
+          <div class="tc-name">Katarzyna Nowak</div>
+          <div class="tc-role">Student, Żoliborz</div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div>
+    <span class="ey rv">FAQ</span>
+    <h2 class="faq-h2 rv d1">Questions?<br><em>We've got answers.</em></h2>
+    <p class="faq-p rv d2">Everything you need to know before booking. Still unsure? Just give us a call — we're friendly, promise.</p>
+    <div class="faq-card rv d2">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=85&auto=format&fit=crop" alt="Our team" />
+      <div class="faq-card-body">
+        <div class="faq-card-t">🛡️ Fully Insured & Certified</div>
+        <div class="faq-card-s">All staff background-checked · insured up to PLN 500,000</div>
+      </div>
+    </div>
+  </div>
+  <div class="faq-list rv d1">
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">How do I book a cleaning?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">Call us at +48 504 654 682, email rachkan97@gmail.com, or fill in the form on this page. We confirm within 2 hours and handle all the details so you don't have to.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">Do I need to be home?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">Not at all. Many clients give us a key or entry code. All our staff are background-checked and fully insured. We'll send a photo report when the job is complete.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">What products do you use?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">We use eco-certified, biodegradable cleaning products that are completely safe for children and pets. If you have product preferences or allergies, just let us know when you book.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">Which areas of Warsaw do you cover?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">All Warsaw districts including Śródmieście, Mokotów, Ursynów, Wilanów, Żoliborz, Praga, Wola, Ochota, Bemowo and surroundings. Not sure? Give us a call and we'll check.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">What if I'm not happy with the result?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">Contact us within 24 hours and we return to re-clean any areas, completely free of charge. We genuinely won't stop until you're fully satisfied — that's our promise.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-btn" onclick="toggleFaq(this)">How far ahead do I need to book?<span class="fq-ic">+</span></button>
+      <div class="fq-ans">Regular cleans: 24–48 hours. Deep cleans: 3–5 days preferred. Need something urgently? We also offer same-day emergency cleaning — call us and we'll do our best.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-bg1"></div>
+  <div class="cta-bg2"></div>
+  <div>
+    <h2 class="cta-h2 rv">Your cleanest home<br><em>starts today.</em></h2>
+    <p class="cta-sub rv d1">No commitment. Just a quick conversation about your space — and we'll take it from there.</p>
+  </div>
+  <div class="cta-right rv d2">
+    <p>Get in touch — we respond within 2 hours:</p>
+    <div class="cta-btns">
+      <a href="tel:+48504654682" class="btn-cta-terra">
+        <div class="cta-icon">📞</div>
+        <div>
+          <div style="font-size:.7rem;opacity:.7;margin-bottom:1px;">Call Us Now</div>
+          <div>+48 504 654 682</div>
+        </div>
+      </a>
+      <a href="mailto:rachkan97@gmail.com" class="btn-cta-ghost">
+        <div class="cta-icon">✉️</div>
+        <div>
+          <div style="font-size:.7rem;opacity:.6;margin-bottom:1px;">Send an Email</div>
+          <div>rachkan97@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <span class="ey rv">Get In Touch</span>
+    <h2 class="contact-h2 rv d1">Let's talk about<br><em>your space.</em></h2>
+    <p class="contact-p rv d2">We're real people, based in Warsaw, ready to answer any question — no scripts, no pressure.</p>
+    <div class="info-stack rv d2">
+      <div class="info-row">
+        <span class="ir-lb">Phone</span>
+        <span class="ir-vl"><a href="tel:+48504654682">+48 504 654 682</a></span>
+      </div>
+      <div class="info-row">
+        <span class="ir-lb">Email</span>
+        <span class="ir-vl"><a href="mailto:rachkan97@gmail.com">rachkan97@gmail.com</a></span>
+      </div>
+      <div class="info-row">
+        <span class="ir-lb">Location</span>
+        <span class="ir-vl">Warsaw, Poland</span>
+      </div>
+      <div class="info-row">
+        <span class="ir-lb">Coverage</span>
+        <span class="ir-vl" style="font-size:.84rem;line-height:1.4;">All Warsaw districts<br><span style="color:#bbb;font-size:.76rem;">& surrounding areas</span></span>
+      </div>
+    </div>
+    <div class="hours-list rv d3">
+      <div class="hr-row"><span class="hr-day">Mon – Fri</span><span class="hr-time">07:00 – 21:00</span></div>
+      <div class="hr-row"><span class="hr-day">Saturday</span><span class="hr-time">08:00 – 21:00</span></div>
+      <div class="hr-row"><span class="hr-day">Sunday</span><span class="hr-time">09:00 – 19:00</span></div>
+      <div class="hr-row"><span class="hr-day">Public Holidays</span><span class="hr-time">10:00 – 17:00</span></div>
+    </div>
+  </div>
+  <div class="contact-form rv d1">
+    <div class="cf-title">Request a Free Quote ✨</div>
+    <input id="cfName" class="cf-input" type="text" placeholder="Your name" />
+    <input id="cfContact" class="cf-input" type="text" placeholder="Phone number or email" />
+    <input id="cfService" class="cf-input" type="text" placeholder="Type of service (optional)" />
+    <button class="cf-btn" onclick="submitForm()">Send My Request →</button>
+    <p class="cf-note">We reply within 2 hours · Mon–Sun · No spam, ever</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-brand">Squeaky Clean 🧹</div>
+      <p class="ft-tag">Warsaw's premium cleaning service since 2018. We make your space shine so you can focus on what matters.</p>
+    </div>
+    <div>
+      <div class="ft-ht">Services</div>
+      <ul class="ft-li">
+        <li><a href="#services">Home Cleaning</a></li>
+        <li><a href="#services">Office Cleaning</a></li>
+        <li><a href="#services">Deep Cleaning</a></li>
+        <li><a href="#services">Post-Construction</a></li>
+        <li><a href="#services">End of Tenancy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-ht">Company</div>
+      <ul class="ft-li">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-ht">Contact</div>
+      <ul class="ft-li">
+        <li><a href="tel:+48504654682">+48 504 654 682</a></li>
+        <li><a href="mailto:rachkan97@gmail.com">rachkan97@gmail.com</a></li>
+        <li><a href="#contact">Warsaw, Poland</a></li>
+        <li><a href="#contact">Mon–Sun · 7am–9pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2025 Squeaky Clean Warsaw. All rights reserved.</span>
+    <span>Cleaning Warsaw with love 🌿</span>
+  </div>
+</footer>
+
+<script>
+// ─ CURSOR ─
+const cur=document.getElementById('cur');
+const curO=document.getElementById('curO');
+let mx=0,my=0,ox=0,oy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){ox+=(mx-ox)*.13;oy+=(my-oy)*.13;curO.style.left=ox+'px';curO.style.top=oy+'px';requestAnimationFrame(loop);})();
+
+// ─ NAV ─
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',window.scrollY>50));
+
+// ─ REVEAL ─
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1});
+document.querySelectorAll('.rv,.rvL,.rvR').forEach(r=>obs.observe(r));
+
+// ─ COUNTER ─
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    entry.target.querySelectorAll('[data-count]').forEach(el=>{
+      const target=+el.dataset.count,suffix=el.dataset.suffix||'';
+      let start=null;
+      const step=ts=>{
+        if(!start)start=ts;
+        const p=Math.min((ts-start)/1600,1);
+        const eased=1-Math.pow(1-p,3);
+        el.textContent=Math.floor(eased*target).toLocaleString()+suffix;
+        if(p<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    countObs.unobserve(entry.target);
+  });
+},{threshold:.5});
+const ts=document.querySelector('.trust-strip');
+if(ts)countObs.observe(ts);
+
+// ─ FAQ ─
+function toggleFaq(btn){
+  const item=btn.closest('.fq');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.fq').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// ─ SMOOTH SCROLL ─
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// ─ FORM ─
+function submitForm(){
+  const name=document.getElementById('cfName').value.trim();
+  const contact=document.getElementById('cfContact').value.trim();
+  if(!contact){alert('Please enter your phone number or email so we can reach you.');return;}
+  alert(`Thank you${name?' '+name:''}! 🧹✨\nWe'll contact you shortly to discuss your cleaning needs.`);
+  document.getElementById('cfName').value='';
+  document.getElementById('cfContact').value='';
+  document.getElementById('cfService').value='';
+}
+</script>
+</body>
+</html>
